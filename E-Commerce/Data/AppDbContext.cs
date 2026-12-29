@@ -1,9 +1,11 @@
 ﻿using E_Commerce.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce.Data
 {
-    public class AppDbContext: DbContext
+    public class AppDbContext: IdentityDbContext<AppUser> 
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -11,6 +13,8 @@ namespace E_Commerce.Data
         public DbSet<Category> Categories => Set<Category>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+             
             modelBuilder.Entity<Product>(entity =>
             {
                 entity.HasIndex(p => p.Id)

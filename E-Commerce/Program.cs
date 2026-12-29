@@ -1,5 +1,7 @@
 
 using E_Commerce.Data;
+using E_Commerce.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -17,8 +19,15 @@ namespace E_Commerce
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
-            //builder.Services.AddDbContext<AppDbContext>(options =>
-            //options.UseSqlite(builder.Configuration.GetConnectionString("CS")));
+            builder.Services.AddIdentityCore<AppUser>(options =>
+            {
+                options.Password.RequiredLength = 8;
+                options.Password.RequireNonAlphanumeric = false;
+                options.User.RequireUniqueEmail = true;
+            })
+             .AddRoles<IdentityRole>()
+             .AddEntityFrameworkStores<AppDbContext>();
+
             builder.Services.AddDbContext<AppDbContext>(Option =>
             {
                 Option.UseSqlServer(builder.Configuration.GetConnectionString("CS"));
